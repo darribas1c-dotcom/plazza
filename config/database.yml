@@ -1,0 +1,22 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: postgres
+  password: Hibiscus44..
+  host: localhost
+  port: 5432
+
+development:
+  <<: *default
+  database: plazza_development
+
+test:
+  <<: *default
+  database: plazza_test
+
+production:
+  <<: *default
+  database: plazza_production
+  username: plazza
+  password: <%= ENV["PLAZZA_DATABASE_PASSWORD"] %>
