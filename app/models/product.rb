@@ -8,7 +8,8 @@ class Product < ApplicationRecord
 
   has_many :cart_items, dependent: :destroy
   has_many :order_items, dependent: :destroy
-
+  has_many :reviews, dependent: :destroy
+  
   scope :active, -> { where(active: true) }
   scope :by_category, ->(category_id) { where(category_id: category_id) }
 

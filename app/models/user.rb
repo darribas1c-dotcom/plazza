@@ -10,6 +10,9 @@ class User < ApplicationRecord
   validates :role, presence: true
 
   has_one :cart, dependent: :destroy
+  has_one :wishlist, dependent: :destroy
   has_many :orders, dependent: :destroy
   has_many :products, dependent: :destroy
+  has_many :reviews, dependent: :destroy
+
 end

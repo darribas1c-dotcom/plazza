@@ -7,7 +7,9 @@ Rails.application.routes.draw do
 
   namespace :api do
     namespace :v1 do
-      resources :products
+      resources :products do
+        resources :reviews, only: [:index, :create, :destroy]
+      end
       resources :categories
 
       # Carrito
@@ -23,6 +25,14 @@ Rails.application.routes.draw do
           post :cancel
         end
       end
+
+      # Cupones
+      post "coupons/validate", to: "coupons#validate"
+
+      # Lista de deseos
+      get    "wishlist",                  to: "wishlists#show"
+      post   "wishlist/items",            to: "wishlists#add_item"
+      delete "wishlist/items/:item_id",   to: "wishlists#remove_item"
     end
   end
 
