@@ -8,4 +8,8 @@ class User < ApplicationRecord
   enum :role, { buyer: 0, seller: 1, admin: 2 }, default: :buyer
 
   validates :role, presence: true
+
+  has_one :cart, dependent: :destroy
+  has_many :orders, dependent: :destroy
+  has_many :products, dependent: :destroy
 end

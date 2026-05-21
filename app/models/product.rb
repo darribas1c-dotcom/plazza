@@ -6,6 +6,9 @@ class Product < ApplicationRecord
   validates :price, presence: true, numericality: { greater_than: 0 }
   validates :stock, presence: true, numericality: { greater_than_or_equal_to: 0 }
 
+  has_many :cart_items, dependent: :destroy
+  has_many :order_items, dependent: :destroy
+
   scope :active, -> { where(active: true) }
   scope :by_category, ->(category_id) { where(category_id: category_id) }
 
