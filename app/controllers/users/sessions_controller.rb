@@ -9,7 +9,7 @@ class Users::SessionsController < Devise::SessionsController
       user: {
         id: resource.id,
         email: resource.email,
-        role: resource.role
+        role: resource.role_before_type_cast
       }
     }, status: :ok
   end

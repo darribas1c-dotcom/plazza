@@ -33,6 +33,22 @@ Rails.application.routes.draw do
       get    "wishlist",                  to: "wishlists#show"
       post   "wishlist/items",            to: "wishlists#add_item"
       delete "wishlist/items/:item_id",   to: "wishlists#remove_item"
+
+      # Devoluciones (comprador)
+      get  "returns",                    to: "returns#index"
+      post "orders/:order_id/returns",   to: "returns#create"
+
+      # Vendor
+      namespace :vendor do
+        resources :returns, only: [:index, :update]
+        resources :orders, only: [:index, :update]
+      end
+
+      # Admin
+      namespace :admin do
+        resources :users, only: [:index, :destroy]
+        resources :products, only: [:index, :update]
+      end
     end
   end
 
