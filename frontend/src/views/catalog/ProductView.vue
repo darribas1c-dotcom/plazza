@@ -72,6 +72,10 @@ function formatPrice(price: number | string) {
   return Number(price).toFixed(2)
 }
 
+function formatCurrencyPrice(price: number | string) {
+  return new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(Number(price))
+}
+
 function categoryLabel(p: Product): string {
   return p.category?.name ?? p.category_name ?? ''
 }
@@ -284,7 +288,9 @@ async function deleteReview(reviewId: number) {
 
     <!-- Error -->
     <div v-else-if="error || !product" class="state-box error-box">
-      <span class="state-icon">⚠️</span>
+      <span class="state-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="52" height="52"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </span>
       <h3>{{ error || t('product.notFound') }}</h3>
       <button class="btn-secondary" @click="goBack">{{ t('product.back') }}</button>
     </div>
@@ -332,7 +338,7 @@ async function deleteReview(reviewId: number) {
 
         <!-- Price -->
         <div class="price-row">
-          <span class="product-price">${{ formatPrice(product.price) }}</span>
+          <span class="product-price">{{ formatCurrencyPrice(product.price) }}</span>
         </div>
 
         <!-- Stock indicator -->
@@ -386,7 +392,10 @@ async function deleteReview(reviewId: number) {
               @click="handleAddToCart"
             >
               <span v-if="addingCart" class="btn-spinner"></span>
-              <span v-else>🛒 {{ t('product.addToCart') }}</span>
+              <span v-else style="display:inline-flex;align-items:center;gap:7px">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                {{ t('product.addToCart') }}
+              </span>
             </button>
 
             <button
@@ -395,7 +404,10 @@ async function deleteReview(reviewId: number) {
               @click="handleAddToWishlist"
             >
               <span v-if="addingWishlist" class="btn-spinner dark"></span>
-              <span v-else>♡ {{ t('product.addToWishlist') }}</span>
+              <span v-else style="display:inline-flex;align-items:center;gap:7px">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                {{ t('product.addToWishlist') }}
+              </span>
             </button>
           </div>
         </template>
@@ -508,7 +520,7 @@ async function deleteReview(reviewId: number) {
           </div>
           <div class="related-info">
             <h4 class="related-name">{{ rel.name }}</h4>
-            <span class="related-price">${{ formatPrice(rel.price) }}</span>
+            <span class="related-price">{{ formatCurrencyPrice(rel.price) }}</span>
             <span class="related-view-btn">{{ t('product.viewProduct') }}</span>
           </div>
         </RouterLink>
@@ -519,11 +531,11 @@ async function deleteReview(reviewId: number) {
 </template>
 
 <style scoped>
-/* ── Container ──────────────────────────────────────────────────────────────── */
+/* ── Container ───────────────────────────────────────────────── */
 .product-view {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 28px 32px 60px;
+  padding: 28px 0 60px;
 }
 
 /* ── Back button ────────────────────────────────────────────────────────────── */
@@ -865,7 +877,7 @@ async function deleteReview(reviewId: number) {
   gap: 16px;
   color: var(--text-muted);
 }
-.state-icon { font-size: 52px; line-height: 1; }
+.state-icon { color: var(--text-muted); }
 .state-box h3 { font-size: 22px; font-weight: 700; color: var(--text); margin: 0; }
 
 /* ── Skeleton ─────────────────────────────────────────────────────────────────── */

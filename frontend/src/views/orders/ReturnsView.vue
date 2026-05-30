@@ -11,8 +11,8 @@
       <div class="new-return-card">
         <h2 class="card-title">{{ t('returns.newRequest') }}</h2>
 
-        <div v-if="formSuccess" class="alert-success">✅ {{ t('returns.createSuccess') }}</div>
-        <div v-if="formError"   class="alert-error">⚠️ {{ formError }}</div>
+        <div v-if="formSuccess" class="alert-success">{{ t('returns.createSuccess') }}</div>
+        <div v-if="formError"   class="alert-error">{{ formError }}</div>
 
         <form @submit.prevent="submitReturn" class="return-form" novalidate>
           <div class="form-group">
@@ -247,9 +247,10 @@ onMounted(() => Promise.all([loadReturns(), loadEligibleOrders()]))
 .returns-list-section {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--r-lg);
   padding: 28px 32px;
   margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
 }
 
 .card-title {
@@ -281,10 +282,10 @@ onMounted(() => Promise.all([loadReturns(), loadEligibleOrders()]))
   outline: none;
   border-color: var(--primary);
 }
-.input-error { border-color: #e53e3e !important; }
-.field-error { font-size: 0.78rem; color: #e53e3e; }
+.input-error { border-color: var(--error) !important; }
+.field-error { font-size: 0.78rem; color: var(--error); }
 .char-hint   { font-size: 0.75rem; color: var(--text-muted); }
-.req { color: #e53e3e; }
+.req { color: var(--error); }
 
 /* ── Alerts ── */
 .alert-success, .alert-error {
@@ -294,10 +295,8 @@ onMounted(() => Promise.all([loadReturns(), loadEligibleOrders()]))
   font-size: 0.92rem;
   font-weight: 500;
 }
-.alert-success { background: #c6f6d5; color: #276749; border: 1px solid #9ae6b4; }
-.alert-error   { background: #fed7d7; color: #742a2a; border: 1px solid #fc8181; }
-[data-theme='dark'] .alert-success { background: #1c4532; color: #9ae6b4; border-color: #276749; }
-[data-theme='dark'] .alert-error   { background: #3b1010; color: #fc8181; border-color: #742a2a; }
+.alert-success { background: var(--success-bg); color: var(--success-text); border: 1px solid var(--success-border); }
+.alert-error   { background: var(--error-bg); color: var(--error-text); border: 1px solid var(--error-border); }
 
 /* ── Return history ── */
 .returns-list { display: flex; flex-direction: column; gap: 14px; }
@@ -306,7 +305,7 @@ onMounted(() => Promise.all([loadReturns(), loadEligibleOrders()]))
 
 .return-card {
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--r-lg);
   overflow: hidden;
 }
 
@@ -349,11 +348,12 @@ onMounted(() => Promise.all([loadReturns(), loadEligibleOrders()]))
   background: var(--primary);
   color: #fff;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--r);
   font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s, transform 0.15s;
+  box-shadow: var(--shadow-primary);
   align-self: flex-start;
 }
 .btn-primary:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-1px); }

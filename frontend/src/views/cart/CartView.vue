@@ -5,9 +5,8 @@
       <!-- Page Header -->
       <div class="page-header">
         <h1 class="page-title">
-          <span class="title-icon">🛒</span>
           {{ t('cart.title') }}
-          <span v-if="items.length" class="item-count">({{ items.length }})</span>
+          <span v-if="items.length" class="item-count">{{ items.length }}</span>
         </h1>
       </div>
 
@@ -411,40 +410,44 @@ onMounted(fetchCart)
 </script>
 
 <style scoped>
-/* ── Layout ───────────────────────────────────────────────────────────────── */
+/* ── Layout ───────────────────────────────────────────────────── */
 .cart-page {
   min-height: 100vh;
-  background: var(--bg-secondary);
-  padding: 32px 0 64px;
+  background: var(--bg);
+  padding: 32px 0 72px;
 }
 
 .page-header { margin-bottom: 28px; }
 
 .page-title {
-  font-size: 1.75rem;
-  font-weight: 700;
+  font-size: 1.7rem;
+  font-weight: 800;
   color: var(--text);
   display: flex;
   align-items: center;
   gap: 10px;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
-.title-icon { font-size: 1.5rem; }
-
 .item-count {
-  font-size: 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--text-muted);
-  font-weight: 400;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  padding: 2px 10px;
 }
 
 .cart-layout {
   display: grid;
-  grid-template-columns: 65fr 35fr;
+  grid-template-columns: 1fr 360px;
   gap: 24px;
   align-items: start;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .cart-layout { grid-template-columns: 1fr; }
   .summary-column { order: -1; }
 }
@@ -456,15 +459,16 @@ onMounted(fetchCart)
   padding: 48px 16px;
 }
 
-/* ── Empty state ─────────────────────────────────────────────────────────── */
+/* ── Empty state ──────────────────────────────────────────────── */
 .empty-card {
-  background: var(--card-bg);
-  border-radius: 16px;
+  background: var(--surface);
+  border-radius: var(--r-xl);
   border: 1px solid var(--border);
   padding: 56px 40px;
   text-align: center;
   max-width: 420px;
   width: 100%;
+  box-shadow: var(--shadow-sm);
 }
 
 .empty-illustration svg {
@@ -509,21 +513,23 @@ onMounted(fetchCart)
 .error-icon { font-size: 2.5rem; display: block; margin-bottom: 12px; }
 .error-msg  { color: var(--text-muted); margin-bottom: 20px; }
 
-/* ── Items card ──────────────────────────────────────────────────────────── */
+/* ── Items card ───────────────────────────────────────────────── */
 .items-card {
-  background: var(--card-bg);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--r-lg);
   overflow: hidden;
+  box-shadow: var(--shadow-sm);
 }
 
 .section-title {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 0.95rem;
+  font-weight: 700;
   color: var(--text);
-  padding: 20px 24px 16px;
+  padding: 18px 24px 14px;
   border-bottom: 1px solid var(--border);
   margin: 0;
+  letter-spacing: -0.01em;
 }
 
 .items-list { list-style: none; padding: 0; margin: 0; }
@@ -544,15 +550,15 @@ onMounted(fetchCart)
 .item-thumb { flex-shrink: 0; }
 
 .thumb-gradient {
-  width: 72px;
-  height: 72px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--primary) 0%, #f5a623 100%);
+  width: 68px;
+  height: 68px;
+  border-radius: var(--r);
+  background: linear-gradient(145deg, #f97316 0%, #fb923c 50%, #fdba74 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.8rem;
-  box-shadow: 0 4px 12px rgba(228, 121, 17, 0.25);
+  font-size: 1.6rem;
+  box-shadow: 0 3px 10px rgba(228,121,17,0.25);
 }
 
 /* Info */
@@ -635,23 +641,25 @@ onMounted(fetchCart)
 
 .remove-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-/* ── Summary card ────────────────────────────────────────────────────────── */
+/* ── Summary card ─────────────────────────────────────────────── */
 .summary-card {
-  background: var(--card-bg);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 24px;
+  border-radius: var(--r-lg);
+  padding: 22px 24px;
   position: sticky;
-  top: 80px;
+  top: 76px;
+  box-shadow: var(--shadow-sm);
 }
 
 .summary-title {
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 700;
   color: var(--text);
-  margin: 0 0 20px;
+  margin: 0 0 18px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--border);
+  letter-spacing: -0.01em;
 }
 
 .summary-lines { margin-bottom: 20px; }
@@ -691,23 +699,22 @@ onMounted(fetchCart)
 /* Checkout button */
 .checkout-btn {
   width: 100%;
-  padding: 14px;
-  border-radius: 8px;
-  font-size: 1rem;
+  padding: 13px;
+  border-radius: var(--r);
+  font-size: 0.95rem;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-  box-shadow: 0 4px 14px rgba(228, 121, 17, 0.35);
+  box-shadow: var(--shadow-primary);
+  letter-spacing: 0.01em;
 }
-
-.checkout-btn svg { width: 18px; height: 18px; }
-
+.checkout-btn svg { width: 17px; height: 17px; }
 .checkout-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(228, 121, 17, 0.45);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-primary-lg);
 }
 
 /* ── Address form ────────────────────────────────────────────────────────── */
@@ -769,19 +776,19 @@ onMounted(fetchCart)
   gap: 6px;
 }
 
-/* ── Security badges ─────────────────────────────────────────────────────── */
+/* ── Security badges ──────────────────────────────────────────── */
 .security-badges {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-top: 18px;
-  padding-top: 16px;
+  gap: 5px;
+  margin-top: 16px;
+  padding-top: 14px;
   border-top: 1px solid var(--border);
 }
-
 .badge {
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   color: var(--text-muted);
+  font-weight: 500;
 }
 
 /* ── Spinner ─────────────────────────────────────────────────────────────── */

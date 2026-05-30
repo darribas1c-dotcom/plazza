@@ -4,10 +4,7 @@
 
       <!-- Page Header -->
       <div class="page-header">
-        <h1 class="page-title">
-          <span class="title-icon">📦</span>
-          {{ t('orders.title') }}
-        </h1>
+        <h1 class="page-title">{{ t('orders.title') }}</h1>
       </div>
 
       <!-- Loading State -->
@@ -461,26 +458,23 @@ onMounted(fetchOrders)
 </script>
 
 <style scoped>
-/* ── Layout ───────────────────────────────────────────────────────────────── */
+/* ── Layout ───────────────────────────────────────────────────── */
 .orders-page {
   min-height: 100vh;
-  background: var(--bg-secondary);
-  padding: 32px 0 64px;
+  background: var(--bg);
+  padding: 32px 0 72px;
 }
 
 .page-header { margin-bottom: 28px; }
 
 .page-title {
-  font-size: 1.75rem;
-  font-weight: 700;
+  font-size: 1.7rem;
+  font-weight: 800;
   color: var(--text);
-  display: flex;
-  align-items: center;
-  gap: 10px;
   margin: 0;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
-
-.title-icon { font-size: 1.5rem; }
 
 /* ── State containers ────────────────────────────────────────────────────── */
 .state-center {
@@ -490,13 +484,14 @@ onMounted(fetchOrders)
 }
 
 .state-card {
-  background: var(--card-bg);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--r-xl);
   padding: 56px 40px;
   text-align: center;
   max-width: 420px;
   width: 100%;
+  box-shadow: var(--shadow-sm);
 }
 
 .state-icon { font-size: 2.5rem; display: block; margin-bottom: 12px; }
@@ -539,18 +534,18 @@ onMounted(fetchOrders)
   gap: 16px;
 }
 
-/* ── Order card ──────────────────────────────────────────────────────────── */
+/* ── Order card ───────────────────────────────────────────────── */
 .order-card {
-  background: var(--card-bg);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--r-lg);
   overflow: hidden;
   position: relative;
-  transition: box-shadow 0.25s, transform 0.2s;
+  transition: box-shadow 0.25s ease, transform 0.2s ease;
+  box-shadow: var(--shadow-sm);
 }
-
 .order-card:hover {
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
   transform: translateY(-2px);
 }
 
@@ -558,8 +553,7 @@ onMounted(fetchOrders)
 .status-accent {
   position: absolute;
   left: 0; top: 0; bottom: 0;
-  width: 4px;
-  border-radius: 12px 0 0 12px;
+  width: 3px;
 }
 
 /* ── Card header ────────────────────────────────────────────────────────── */
@@ -576,15 +570,17 @@ onMounted(fetchOrders)
 .order-meta { display: flex; flex-direction: column; gap: 4px; }
 
 .order-id {
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 700;
   color: var(--text);
   margin: 0;
+  letter-spacing: -0.01em;
 }
 
 .order-date {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  font-size: 0.78rem;
+  color: var(--text-light);
+  font-weight: 400;
 }
 
 .header-right {
@@ -595,18 +591,19 @@ onMounted(fetchOrders)
 }
 
 .status-badge {
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: var(--r-full);
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
 }
 
 .order-total {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 800;
   color: var(--text);
+  letter-spacing: -0.02em;
 }
 
 /* ── Card body ───────────────────────────────────────────────────────────── */
@@ -664,8 +661,8 @@ onMounted(fetchOrders)
   list-style: none;
   padding: 12px 14px;
   margin: 10px 0 0;
-  background: var(--bg-secondary);
-  border-radius: 8px;
+  background: var(--bg);
+  border-radius: var(--r);
   border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
@@ -764,58 +761,53 @@ onMounted(fetchOrders)
   color: var(--primary);
 }
 
-/* ── Stepper ─────────────────────────────────────────────────────────────── */
+/* ── Stepper ──────────────────────────────────────────────────── */
 .stepper-wrap {
-  padding: 16px 24px 8px 28px;
+  padding: 14px 24px 8px 28px;
 }
 .stepper-cancelled {
-  background: #fed7d7;
-  color: #742a2a;
+  background: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-border);
   padding: 8px 16px;
-  border-radius: 8px;
+  border-radius: var(--r);
   text-align: center;
   font-weight: 600;
-  font-size: 0.9rem;
-}
-[data-theme='dark'] .stepper-cancelled {
-  background: #3b1010;
-  color: #fc8181;
+  font-size: 0.85rem;
 }
 .stepper {
   display: flex;
   align-items: flex-start;
-  max-width: 500px;
+  max-width: 480px;
 }
 .step {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  opacity: 0.5;
-  width: 70px;
+  gap: 5px;
+  opacity: 0.4;
+  width: 68px;
   transition: opacity 0.3s;
 }
-.step-active, .step-completed {
-  opacity: 1;
-}
+.step-active, .step-completed { opacity: 1; }
 .step-circle {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  background: var(--bg-secondary);
+  background: var(--bg);
   border: 2px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  color: var(--text-muted);
-  transition: all 0.3s;
+  color: var(--text-light);
+  transition: all 0.25s;
 }
 .step-active .step-circle {
   border-color: var(--primary);
   color: var(--primary);
-  background: rgba(228, 121, 17, 0.1);
+  background: var(--primary-light);
 }
 .step-completed .step-circle {
   background: var(--primary);
@@ -823,24 +815,21 @@ onMounted(fetchOrders)
   color: #fff;
 }
 .step-label {
-  font-size: 0.7rem;
+  font-size: 0.67rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--text-light);
   text-align: center;
+  line-height: 1.2;
 }
-.step-active .step-label, .step-completed .step-label {
-  color: var(--text);
-}
+.step-active .step-label, .step-completed .step-label { color: var(--text-secondary); }
 .step-line {
   flex: 1;
   height: 2px;
   background: var(--border);
-  margin-top: 12px;
+  margin-top: 10px;
   transition: background 0.3s;
 }
-.step-line.line-completed {
-  background: var(--primary);
-}
+.step-line.line-completed { background: var(--primary); }
 
 /* ── Spinner ─────────────────────────────────────────────────────────────── */
 .spinner-sm {
@@ -861,7 +850,7 @@ onMounted(fetchOrders)
 
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ── Skeleton ────────────────────────────────────────────────────────────── */
+/* ── Skeleton ─────────────────────────────────────────────────── */
 .orders-skeleton {
   display: flex;
   flex-direction: column;
@@ -869,21 +858,20 @@ onMounted(fetchOrders)
 }
 
 .skeleton {
-  background: var(--border);
-  border-radius: 6px;
-  animation: shimmer 1.4s ease-in-out infinite;
+  background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--surface) 50%, var(--bg-secondary) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: var(--r-sm);
 }
 
-@keyframes shimmer {
-  0%, 100% { opacity: 0.35; }
-  50%       { opacity: 0.8; }
-}
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
 .skeleton-card {
-  background: var(--card-bg);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--r-lg);
   overflow: hidden;
+  box-shadow: var(--shadow-sm);
 }
 
 .skeleton-card-header {

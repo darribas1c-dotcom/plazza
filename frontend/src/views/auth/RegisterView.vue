@@ -1,16 +1,19 @@
 <template>
   <div class="auth-wrapper">
     <div class="auth-card">
-      <!-- Logo / Brand -->
-      <div class="brand">
-        <span class="brand-logo">🛒</span>
-        <h1 class="brand-name">Plazza</h1>
+      <div class="auth-brand">
+        <RouterLink to="/" class="brand-link">
+          <span class="brand-mark">P</span>
+          <span class="brand-name">lazza</span>
+        </RouterLink>
       </div>
 
-      <h2 class="card-title">{{ t('auth.registerTitle') }}</h2>
+      <div class="auth-header">
+        <h1 class="auth-title">{{ t('auth.registerTitle') }}</h1>
+        <p class="auth-sub">{{ t('auth.hasAccount') }} <RouterLink to="/login">{{ t('auth.loginBtn') }}</RouterLink></p>
+      </div>
 
       <form class="auth-form" @submit.prevent="handleSubmit" novalidate>
-        <!-- Email -->
         <div class="field-group">
           <label class="field-label" for="email">{{ t('auth.email') }}</label>
           <input
@@ -24,7 +27,6 @@
           />
         </div>
 
-        <!-- Password -->
         <div class="field-group">
           <label class="field-label" for="password">{{ t('auth.password') }}</label>
           <input
@@ -38,42 +40,33 @@
           />
         </div>
 
-        <!-- Role -->
         <div class="field-group">
           <label class="field-label" for="role">{{ t('auth.role') }}</label>
           <div class="select-wrapper">
             <select id="role" v-model="role" class="field-input field-select">
-              <option :value="0">🛍️ Comprador / Buyer</option>
-              <option :value="1">🏪 Vendedor / Vendor</option>
+              <option :value="0">{{ t('auth.roleBuyer') }}</option>
+              <option :value="1">{{ t('auth.roleVendor') }}</option>
             </select>
-            <span class="select-arrow">▾</span>
+            <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
           </div>
         </div>
 
-        <!-- Error Message -->
         <transition name="fade-slide">
-          <div v-if="errorMsg" class="error-box">
-            <span class="error-icon">⚠️</span>
+          <div v-if="errorMsg" class="error-alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
             <span>{{ errorMsg }}</span>
           </div>
         </transition>
 
-        <!-- Submit Button -->
-        <button
-          type="submit"
-          class="btn-primary submit-btn"
-          :disabled="loading"
-        >
-          <span v-if="loading" class="spinner" />
-          <span>{{ loading ? '...' : t('auth.registerBtn') }}</span>
+        <button type="submit" class="submit-btn" :disabled="loading">
+          <span v-if="loading" class="btn-spinner"></span>
+          <span>{{ loading ? '…' : t('auth.signUp') }}</span>
         </button>
       </form>
-
-      <!-- Footer Link -->
-      <p class="footer-link">
-        {{ t('auth.hasAccount') }}
-        <router-link to="/login" class="link">{{ t('auth.loginBtn') }}</router-link>
-      </p>
     </div>
   </div>
 </template>
@@ -113,67 +106,79 @@ async function handleSubmit() {
 
 <style scoped>
 .auth-wrapper {
-  min-height: calc(100vh - 80px);
+  min-height: calc(100vh - 60px);
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg);
   padding: 2rem 1rem;
+  background: var(--bg);
 }
 
 .auth-card {
-  background: var(--card-bg);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow:
-    0 4px 6px rgba(0, 0, 0, 0.07),
-    0 10px 30px rgba(0, 0, 0, 0.1);
-  padding: 2.5rem 2rem;
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-lg);
+  padding: 2.5rem 2.25rem;
   width: 100%;
   max-width: 400px;
-  transition: box-shadow 0.3s ease;
 }
 
-.auth-card:hover {
-  box-shadow:
-    0 6px 12px rgba(0, 0, 0, 0.1),
-    0 14px 40px rgba(0, 0, 0, 0.14);
+.auth-brand {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
 }
-
-/* Brand */
-.brand {
+.brand-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.brand-mark {
+  background: var(--primary);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
 }
-
-.brand-logo {
-  font-size: 2rem;
-}
-
 .brand-name {
-  font-size: 1.8rem;
-  font-weight: 800;
-  color: var(--primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
   letter-spacing: -0.5px;
+  margin-left: 4px;
+}
+
+.auth-header {
+  margin-bottom: 1.75rem;
+  text-align: center;
+}
+.auth-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 0.4rem;
+  letter-spacing: -0.02em;
+}
+.auth-sub {
+  font-size: 0.875rem;
+  color: var(--text-muted);
   margin: 0;
 }
-
-.card-title {
-  text-align: center;
-  font-size: 1.25rem;
+.auth-sub a {
+  color: var(--primary);
   font-weight: 600;
-  color: var(--text);
-  margin: 0 0 1.75rem;
 }
 
-/* Form */
 .auth-form {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 1rem;
 }
 
 .field-group {
@@ -181,155 +186,110 @@ async function handleSubmit() {
   flex-direction: column;
   gap: 0.4rem;
 }
-
 .field-label {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  color: var(--text);
-  letter-spacing: 0.3px;
+  color: var(--text-secondary);
+  letter-spacing: 0.01em;
 }
-
 .field-input {
   background: var(--bg-secondary);
   border: 1.5px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--r);
   color: var(--text);
   font-size: 0.95rem;
-  padding: 0.65rem 0.9rem;
-  outline: none;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  padding: 0.7rem 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
   width: 100%;
   box-sizing: border-box;
 }
-
-.field-input::placeholder {
-  color: var(--text-muted);
-}
-
 .field-input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(228, 121, 17, 0.15);
+  box-shadow: 0 0 0 3px rgba(228,121,17,0.12);
+  outline: none;
 }
+.field-input::placeholder { color: var(--text-light); }
 
-/* Select */
 .select-wrapper {
   position: relative;
-  display: flex;
-  align-items: center;
 }
-
 .field-select {
   appearance: none;
   -webkit-appearance: none;
   cursor: pointer;
-  padding-right: 2.25rem;
+  padding-right: 2.5rem;
 }
-
-.select-arrow {
+.select-chevron {
   position: absolute;
-  right: 0.9rem;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
   color: var(--text-muted);
-  font-size: 0.85rem;
   pointer-events: none;
-  transition: color 0.2s ease;
 }
 
-.select-wrapper:focus-within .select-arrow {
-  color: var(--primary);
-}
-
-/* Error */
-.error-box {
+.error-alert {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  background: rgba(220, 53, 69, 0.1);
-  border: 1px solid rgba(220, 53, 69, 0.35);
-  border-radius: 8px;
-  color: #dc3545;
-  font-size: 0.875rem;
-  padding: 0.6rem 0.85rem;
+  gap: 8px;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: var(--r);
+  color: var(--error-text);
+  font-size: 0.85rem;
+  padding: 0.65rem 0.9rem;
 }
-
-.error-icon {
-  font-size: 1rem;
+.error-alert svg {
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
 }
 
-/* Submit */
 .submit-btn {
-  margin-top: 0.4rem;
-  padding: 0.75rem;
-  font-size: 1rem;
+  margin-top: 0.25rem;
+  padding: 0.8rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  border-radius: 8px;
+  border-radius: var(--r);
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: var(--shadow-primary);
+  letter-spacing: 0.01em;
 }
-
-.submit-btn:not(:disabled):hover {
+.submit-btn:hover:not(:disabled) {
+  background: var(--primary-hover);
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(228, 121, 17, 0.4);
+  box-shadow: var(--shadow-primary-lg);
 }
+.submit-btn:active:not(:disabled) { transform: translateY(0); }
+.submit-btn:disabled { opacity: 0.65; cursor: not-allowed; box-shadow: none; transform: none; }
 
-.submit-btn:not(:disabled):active {
-  transform: translateY(0);
-  box-shadow: none;
-}
-
-.submit-btn:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}
-
-/* Spinner */
-.spinner {
+.btn-spinner {
   display: inline-block;
-  width: 16px;
-  height: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.4);
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255,255,255,0.35);
   border-top-color: #fff;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
+@keyframes spin { to { transform: rotate(360deg); } }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
+.fade-slide-enter-active, .fade-slide-leave-active {
+  transition: opacity 0.22s ease, transform 0.22s ease;
 }
-
-/* Footer */
-.footer-link {
-  text-align: center;
-  margin-top: 1.5rem;
-  font-size: 0.875rem;
-  color: var(--text-muted);
-}
-
-.link {
-  color: var(--primary);
-  font-weight: 600;
-  text-decoration: none;
-  margin-left: 0.25rem;
-  transition: color 0.2s ease;
-}
-
-.link:hover {
-  color: var(--primary-hover);
-  text-decoration: underline;
-}
-
-/* Transitions */
-.fade-slide-enter-active,
-.fade-slide-leave-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.fade-slide-enter-from,
-.fade-slide-leave-to {
+.fade-slide-enter-from, .fade-slide-leave-to {
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translateY(-5px);
 }
 </style>

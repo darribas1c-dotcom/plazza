@@ -3,30 +3,23 @@
     <!-- Sidebar + Content layout -->
     <aside class="vendor-sidebar">
       <div class="sidebar-header">
-        <span class="sidebar-icon">🏪</span>
+        <span class="sidebar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </span>
         <span class="sidebar-brand">{{ t('vendor.myStore') }}</span>
       </div>
       <nav class="sidebar-nav">
-        <button
-          class="nav-item"
-          :class="{ active: activeTab === 'create' }"
-          @click="activeTab = 'create'"
-        >
-          <span>➕</span> {{ t('vendor.createProduct') }}
+        <button class="nav-item" :class="{ active: activeTab === 'create' }" @click="activeTab = 'create'">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          {{ t('vendor.createProduct') }}
         </button>
-        <button
-          class="nav-item"
-          :class="{ active: activeTab === 'products' }"
-          @click="activeTab = 'products'"
-        >
-          <span>📦</span> {{ t('vendor.myProducts') }}
+        <button class="nav-item" :class="{ active: activeTab === 'products' }" @click="activeTab = 'products'">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          {{ t('vendor.myProducts') }}
         </button>
-        <button
-          class="nav-item"
-          :class="{ active: activeTab === 'orders' }"
-          @click="switchToOrders"
-        >
-          <span>🛒</span> {{ t('vendor.myOrders') }}
+        <button class="nav-item" :class="{ active: activeTab === 'orders' }" @click="switchToOrders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          {{ t('vendor.myOrders') }}
         </button>
       </nav>
 
@@ -58,14 +51,14 @@
         <!-- Success banner -->
         <transition name="slide-down">
           <div v-if="createSuccess" class="alert-success">
-            ✅ {{ t('vendor.createSuccess') }}
+            {{ t('vendor.createSuccess') }}
           </div>
         </transition>
 
         <!-- Error banner -->
         <transition name="slide-down">
           <div v-if="createError" class="alert-error">
-            ⚠️ {{ createError }}
+            {{ createError }}
           </div>
         </transition>
 
@@ -170,7 +163,9 @@
           <!-- Search -->
           <div class="table-toolbar">
             <div class="search-wrap">
-              <span class="search-icon">🔍</span>
+              <span class="search-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </span>
               <input
                 v-model="productSearch"
                 type="text"
@@ -185,7 +180,7 @@
 
           <!-- Empty -->
           <div v-if="!filteredProducts.length" class="empty-table">
-            <span>📦</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="empty-icon-svg"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
             <p>{{ t('vendor.noProducts') }}</p>
           </div>
 
@@ -218,19 +213,16 @@
                 </div>
               </div>
               <div class="product-card-actions">
-                <button
-                  class="card-btn edit-btn"
-                  @click="editProduct(product)"
-                >
-                  ✏️ {{ t('vendor.edit') }}
+                <button class="card-btn edit-btn" @click="editProduct(product)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  {{ t('vendor.edit') }}
                 </button>
-                <button
-                  class="card-btn delete-btn"
-                  :disabled="deletingId === product.id"
-                  @click="deleteProduct(product.id)"
-                >
+                <button class="card-btn delete-btn" :disabled="deletingId === product.id" @click="deleteProduct(product.id)">
                   <span v-if="deletingId === product.id" class="mini-spinner-dark"></span>
-                  <template v-else>🗑️ {{ t('vendor.delete') }}</template>
+                  <template v-else>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                    {{ t('vendor.delete') }}
+                  </template>
                 </button>
               </div>
             </div>
@@ -250,11 +242,11 @@
         </div>
 
         <div v-else-if="ordersError" class="alert-error">
-          ⚠️ {{ ordersError }}
+          {{ ordersError }}
         </div>
 
         <div v-else-if="!vendorOrders.length" class="empty-orders">
-          <span class="empty-orders-icon">🛒</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="empty-orders-svg"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
           <p>{{ t('vendor.noOrders') }}</p>
         </div>
 
@@ -280,7 +272,7 @@
 
             <div class="vo-body">
               <div class="vo-address" v-if="order.address">
-                📍 {{ order.address }}
+                {{ order.address }}
               </div>
               <ul class="vo-items">
                 <li v-for="item in order.items" :key="item.id" class="vo-item">
@@ -299,7 +291,10 @@
                 @click="setOrderStatus(order.id, 'shipped')"
               >
                 <span v-if="updatingOrderId === order.id" class="mini-spinner"></span>
-                <template v-else>🚚 {{ t('vendor.markShipped') }}</template>
+                <template v-else>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                  {{ t('vendor.markShipped') }}
+                </template>
               </button>
               <button
                 v-if="order.status === 'shipped'"
@@ -308,10 +303,14 @@
                 @click="setOrderStatus(order.id, 'delivered')"
               >
                 <span v-if="updatingOrderId === order.id" class="mini-spinner"></span>
-                <template v-else>✅ {{ t('vendor.markDelivered') }}</template>
+                <template v-else>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg>
+                  {{ t('vendor.markDelivered') }}
+                </template>
               </button>
               <span v-if="order.status === 'delivered'" class="vo-done-note">
-                ✅ {{ t('vendor.orderDelivered') }}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg>
+                {{ t('vendor.orderDelivered') }}
               </span>
             </div>
           </div>
@@ -645,7 +644,7 @@ onMounted(async () => {
   border-bottom: 1px solid rgba(255,255,255,0.08);
   margin-bottom: 0.5rem;
 }
-.sidebar-icon { font-size: 1.4rem; }
+.sidebar-icon { display: flex; align-items: center; color: var(--primary); }
 .sidebar-brand {
   font-size: 1rem;
   font-weight: 700;
@@ -741,10 +740,8 @@ onMounted(async () => {
   font-size: 0.92rem;
   font-weight: 500;
 }
-.alert-success { background: #c6f6d5; color: #276749; border: 1px solid #9ae6b4; }
-.alert-error   { background: #fed7d7; color: #742a2a; border: 1px solid #fc8181; }
-[data-theme='dark'] .alert-success { background: #1c4532; color: #9ae6b4; border-color: #276749; }
-[data-theme='dark'] .alert-error   { background: #3b1010; color: #fc8181; border-color: #742a2a; }
+.alert-success { background: var(--success-bg); color: var(--success-text); border: 1px solid var(--success-border); }
+.alert-error   { background: var(--error-bg); color: var(--error-text); border: 1px solid var(--error-border); }
 
 .slide-down-enter-active, .slide-down-leave-active {
   transition: all 0.3s ease;
@@ -758,8 +755,9 @@ onMounted(async () => {
 .product-form {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--r-lg);
   padding: 2rem;
+  box-shadow: var(--shadow-sm);
 }
 .form-row {
   display: grid;
@@ -894,7 +892,7 @@ textarea { resize: vertical; min-height: 100px; }
   color: var(--text-muted);
   font-size: 1rem;
 }
-.empty-table span { font-size: 3rem; }
+.empty-icon-svg { width: 48px; height: 48px; opacity: 0.35; }
 
 .products-card-grid {
   display: grid;
@@ -904,13 +902,14 @@ textarea { resize: vertical; min-height: 100px; }
 .product-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--r-lg);
   padding: 1.2rem;
-  transition: box-shadow 0.2s, transform 0.2s;
+  transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
 }
 .product-card:hover {
-  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  box-shadow: var(--shadow-md);
   transform: translateY(-2px);
+  border-color: var(--primary-border);
 }
 .product-card-header {
   display: flex;
@@ -992,13 +991,10 @@ textarea { resize: vertical; min-height: 100px; }
   border-radius: 12px;
   padding: 0.15rem 0.55rem;
 }
-.badge-green  { background: #c6f6d5; color: #276749; }
-.badge-orange { background: #feebc8; color: #744210; }
-.badge-red    { background: #fed7d7; color: #742a2a; }
-.badge-grey   { background: var(--bg-secondary); color: var(--text-muted); }
-[data-theme='dark'] .badge-green  { background: #1c4532; color: #9ae6b4; }
-[data-theme='dark'] .badge-orange { background: #3d2408; color: #f6ad55; }
-[data-theme='dark'] .badge-red    { background: #3b1010; color: #fc8181; }
+.badge-green  { background: var(--success-bg); color: var(--success-text); border: 1px solid var(--success-border); }
+.badge-orange { background: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border); }
+.badge-red    { background: var(--error-bg); color: var(--error-text); border: 1px solid var(--error-border); }
+.badge-grey   { background: var(--bg-secondary); color: var(--text-muted); border: 1px solid var(--border); }
 
 /* Buttons */
 .btn-primary {
@@ -1081,13 +1077,14 @@ textarea { resize: vertical; min-height: 100px; }
   padding: 56px 0;
   color: var(--text-muted);
 }
-.empty-orders-icon { font-size: 2.5rem; }
+.empty-orders-svg { width: 48px; height: 48px; opacity: 0.35; }
 
 .vendor-order-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--r-lg);
   overflow: hidden;
+  box-shadow: var(--shadow-xs);
 }
 
 .vo-header {

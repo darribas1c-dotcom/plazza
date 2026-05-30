@@ -84,8 +84,9 @@ const faqs = [
 .accordion-item {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--r-lg);
   overflow: hidden;
+  box-shadow: var(--shadow-xs);
   transition: border-color 0.3s, box-shadow 0.3s;
 }
 
@@ -95,7 +96,7 @@ const faqs = [
 
 .accordion-item.active {
   border-color: var(--primary);
-  box-shadow: 0 4px 12px rgba(228, 121, 17, 0.1);
+  box-shadow: var(--shadow-primary);
 }
 
 .accordion-header {

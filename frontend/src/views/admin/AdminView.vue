@@ -3,37 +3,27 @@
     <!-- Sidebar -->
     <aside class="admin-sidebar">
       <div class="sidebar-header">
-        <span class="sidebar-icon">🛡️</span>
+        <span class="sidebar-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
         <span class="sidebar-brand">{{ t('admin.panel') }}</span>
       </div>
       <nav class="sidebar-nav">
-        <button
-          class="nav-item"
-          :class="{ active: activeSection === 'overview' }"
-          @click="switchSection('overview')"
-        >
-          <span>📊</span> {{ t('admin.overview') }}
+        <button class="nav-item" :class="{ active: activeSection === 'overview' }" @click="switchSection('overview')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="16" height="16"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+          {{ t('admin.overview') }}
         </button>
-        <button
-          class="nav-item"
-          :class="{ active: activeSection === 'products' }"
-          @click="switchSection('products')"
-        >
-          <span>📦</span> {{ t('admin.products') }}
+        <button class="nav-item" :class="{ active: activeSection === 'products' }" @click="switchSection('products')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          {{ t('admin.products') }}
         </button>
-        <button
-          class="nav-item"
-          :class="{ active: activeSection === 'categories' }"
-          @click="switchSection('categories')"
-        >
-          <span>🏷️</span> {{ t('admin.categories') }}
+        <button class="nav-item" :class="{ active: activeSection === 'categories' }" @click="switchSection('categories')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          {{ t('admin.categories') }}
         </button>
-        <button
-          class="nav-item"
-          :class="{ active: activeSection === 'users' }"
-          @click="switchSection('users')"
-        >
-          <span>👥</span> {{ t('admin.users') }}
+        <button class="nav-item" :class="{ active: activeSection === 'users' }" @click="switchSection('users')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          {{ t('admin.users') }}
         </button>
       </nav>
     </aside>
@@ -56,21 +46,27 @@
           <!-- Stats cards -->
           <div class="stats-row">
             <div class="stat-card stat-purple">
-              <div class="stat-icon">📦</div>
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="40" height="40"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              </div>
               <div class="stat-info">
                 <span class="stat-number">{{ products.length }}</span>
                 <span class="stat-label">{{ t('admin.totalProducts') }}</span>
               </div>
             </div>
             <div class="stat-card stat-blue">
-              <div class="stat-icon">🏷️</div>
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="40" height="40"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              </div>
               <div class="stat-info">
                 <span class="stat-number">{{ categories.length }}</span>
                 <span class="stat-label">{{ t('admin.totalCategories') }}</span>
               </div>
             </div>
             <div class="stat-card stat-orange">
-              <div class="stat-icon">💰</div>
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="40" height="40"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
               <div class="stat-info">
                 <span class="stat-number">{{ formatPrice(avgPrice) }}</span>
                 <span class="stat-label">{{ t('admin.avgPrice') }}</span>
@@ -126,7 +122,9 @@
           <!-- Toolbar -->
           <div class="table-toolbar">
             <div class="search-wrap">
-              <span class="search-icon">🔍</span>
+              <span class="search-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </span>
               <input
                 v-model="productSearch"
                 type="text"
@@ -256,7 +254,7 @@
             </div>
 
             <div v-if="!categories.length" class="empty-state">
-              <span>🏷️</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="48" height="48"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
               <p>{{ t('admin.noCategories') }}</p>
             </div>
           </div>
@@ -279,21 +277,27 @@
           <!-- Stats -->
           <div class="stats-row" style="margin-bottom:24px">
             <div class="stat-card stat-purple">
-              <div class="stat-icon">👥</div>
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="40" height="40"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
               <div class="stat-info">
                 <span class="stat-number">{{ users.length }}</span>
                 <span class="stat-label">{{ t('admin.totalUsers') }}</span>
               </div>
             </div>
             <div class="stat-card stat-blue">
-              <div class="stat-icon">🏪</div>
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="40" height="40"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </div>
               <div class="stat-info">
                 <span class="stat-number">{{ users.filter(u => u.role === 1).length }}</span>
                 <span class="stat-label">{{ t('admin.roleVendor') }}</span>
               </div>
             </div>
             <div class="stat-card stat-orange">
-              <div class="stat-icon">🛍️</div>
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="40" height="40"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </div>
               <div class="stat-info">
                 <span class="stat-number">{{ users.filter(u => u.role === 0).length }}</span>
                 <span class="stat-label">{{ t('admin.roleBuyer') }}</span>
@@ -345,7 +349,10 @@
                       @click="deleteUser(user)"
                     >
                       <span v-if="deletingUserId === user.id" class="spinner-sm"></span>
-                      <span v-else>🗑️ {{ t('admin.deleteUser') }}</span>
+                      <template v-else>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                        {{ t('admin.deleteUser') }}
+                      </template>
                     </button>
                     <span v-else class="admin-self-tag">—</span>
                   </td>
@@ -614,7 +621,7 @@ async function submitCategory() {
 .admin-sidebar {
   width: 220px;
   flex-shrink: 0;
-  background: #1a202c;
+  background: var(--nav-bg);
   border-right: 1px solid rgba(255,255,255,0.06);
   display: flex;
   flex-direction: column;
@@ -632,7 +639,7 @@ async function submitCategory() {
   border-bottom: 1px solid rgba(255,255,255,0.08);
   margin-bottom: 0.5rem;
 }
-.sidebar-icon { font-size: 1.4rem; }
+.sidebar-icon { display: flex; align-items: center; color: var(--primary); }
 .sidebar-brand { font-size: 1rem; font-weight: 700; color: #e2e8f0; }
 
 .sidebar-nav { display: flex; flex-direction: column; gap: 0.2rem; padding: 0 0.7rem; }
@@ -674,7 +681,7 @@ async function submitCategory() {
   .stats-row { grid-template-columns: 1fr; }
 }
 .stat-card {
-  border-radius: 14px;
+  border-radius: var(--r-xl);
   padding: 1.5rem 1.8rem;
   display: flex;
   align-items: center;
@@ -682,12 +689,12 @@ async function submitCategory() {
   border: 1px solid transparent;
   transition: transform 0.2s, box-shadow 0.2s;
 }
-.stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+.stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
 .stat-purple { background: linear-gradient(135deg, #6366f122, #8b5cf622); border-color: #6366f133; }
 .stat-blue   { background: linear-gradient(135deg, #3b82f622, #60a5fa22); border-color: #3b82f633; }
 .stat-orange { background: linear-gradient(135deg, #e4791122, #f59e0b22); border-color: #e4791133; }
 
-.stat-icon { font-size: 2.5rem; }
+.stat-icon { display: flex; align-items: center; justify-content: center; opacity: 0.75; }
 .stat-info { display: flex; flex-direction: column; gap: 0.2rem; }
 .stat-number { font-size: 2rem; font-weight: 800; color: var(--text); line-height: 1; }
 .stat-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 500; }
@@ -696,8 +703,9 @@ async function submitCategory() {
 .overview-panel {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--r-lg);
   padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
 }
 .panel-title {
   font-size: 1rem;
@@ -762,8 +770,9 @@ async function submitCategory() {
 /* ─── Table ───────────────────────────── */
 .table-wrap {
   overflow-x: auto;
-  border-radius: 12px;
+  border-radius: var(--r-lg);
   border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 .data-table {
   width: 100%;
@@ -815,13 +824,10 @@ async function submitCategory() {
   border-radius: 12px;
   padding: 0.15rem 0.6rem;
 }
-.badge-green  { background: #c6f6d5; color: #276749; }
-.badge-orange { background: #feebc8; color: #744210; }
-.badge-red    { background: #fed7d7; color: #742a2a; }
+.badge-green  { background: var(--success-bg); color: var(--success-text); border: 1px solid var(--success-border); }
+.badge-orange { background: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border); }
+.badge-red    { background: var(--error-bg); color: var(--error-text); border: 1px solid var(--error-border); }
 .badge-grey   { background: var(--bg-secondary); color: var(--text-muted); border: 1px solid var(--border); }
-[data-theme='dark'] .badge-green  { background: #1c4532; color: #9ae6b4; }
-[data-theme='dark'] .badge-orange { background: #3d2408; color: #f6ad55; }
-[data-theme='dark'] .badge-red    { background: #3b1010; color: #fc8181; }
 
 .cat-chip {
   background: var(--bg-secondary);
@@ -836,9 +842,10 @@ async function submitCategory() {
 .create-category-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--r-lg);
   padding: 1.5rem;
   margin-bottom: 2rem;
+  box-shadow: var(--shadow-sm);
 }
 .create-form {
   display: flex;
@@ -879,8 +886,8 @@ async function submitCategory() {
   font-size: 0.9rem;
   font-weight: 500;
 }
-.flash-success { background: rgba(22, 163, 74, 0.1); color: #15803d; border: 1px solid rgba(22, 163, 74, 0.3); }
-.flash-error { background: rgba(220, 53, 69, 0.1); color: #d93025; border: 1px solid rgba(220, 53, 69, 0.3); }
+.flash-success { background: var(--success-bg); color: var(--success-text); border: 1px solid var(--success-border); }
+.flash-error { background: var(--error-bg); color: var(--error-text); border: 1px solid var(--error-border); }
 .fade-enter-active, .fade-leave-active { transition: opacity 0.3s; }
 .fade-enter-from, .fade-leave-to { opacity: 0; }
 
@@ -892,13 +899,14 @@ async function submitCategory() {
 .cat-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--r-lg);
   overflow: hidden;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 .cat-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-border);
 }
 .cat-stripe {
   height: 5px;
@@ -941,7 +949,7 @@ async function submitCategory() {
   color: var(--text-muted);
   font-size: 1rem;
 }
-.empty-state span { font-size: 3rem; }
+.empty-state svg { opacity: 0.35; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -1062,8 +1070,8 @@ async function submitCategory() {
   font-weight: 500;
   margin-bottom: 1rem;
 }
-.alert-success { background: rgba(22, 163, 74, 0.1); color: #15803d; border: 1px solid rgba(22, 163, 74, 0.3); }
-.alert-error   { background: rgba(220, 53, 69, 0.1); color: #d93025; border: 1px solid rgba(220, 53, 69, 0.3); }
+.alert-success { background: var(--success-bg); color: var(--success-text); border: 1px solid var(--success-border); }
+.alert-error   { background: var(--error-bg); color: var(--error-text); border: 1px solid var(--error-border); }
 
 .spinner-sm {
   width: 11px; height: 11px;
